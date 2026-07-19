@@ -1,0 +1,36 @@
+
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug con CMSIS-DAP (STM32H7)",
+            "type": "cortex-debug",
+            "request": "launch",
+            "servertype": "openocd",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/build/Debug/stm32h750_start.elf",
+            "device": "STM32H750VBTx",
+            "configFiles": [
+                "${workspaceFolder}/openocd.cfg"
+            ],
+            "interface": "swd",
+            "runToEntryPoint": "main",
+            "showDevDebugOutput": "none",
+            "gdbPath": "/usr/bin/gdb-multiarch",
+            "armToolchainPath": "/usr/bin",
+
+            "overrideResetCommands": [
+                "target remote :50001",
+                "monitor halt"
+            ],
+            "overrideLaunchCommands": [
+                "load",
+                "monitor halt",
+                "tbreak main"
+            ],
+            "postLaunchCommands": [
+                "continue"
+            ]
+        }
+    ]
+}
